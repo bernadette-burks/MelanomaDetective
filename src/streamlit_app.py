@@ -1,7 +1,7 @@
 import os
 import sys
+from pathlib import Path
 
-# If your app.py is inside the src folder, use the parent directory as the root
 root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, root_dir)
 
@@ -9,7 +9,8 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 # HTML Import
-with open("/templates/index.html", "r", encoding="utf-8") as f:
+html_path = Path(__file__).parent / "templates" / "index.html"
+with open(html_path, "r", encoding="utf-8") as f:
     html_content = f.read()
 
 # Render in Streamlit
@@ -42,7 +43,7 @@ if uploaded_file is not None:
 
     model.load_state_dict(
         torch.load(
-            "models/melanoma_cnn_model.pth",
+            Path(__file__).parent / "models" / "melanoma_cnn_model.pth",
             map_location="cpu"
         )
     )
