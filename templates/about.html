@@ -1,0 +1,340 @@
+<!-- Project: Melanoma Detective -->
+<!-- File: about.html -->
+<!-- Author: Bernadette Burks -->
+<!-- Created on: 12-18-2026 -->
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photo Analysis | Melanoma Detective</title>
+    <link rel="icon" href="/assets/search-heart.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f2f9fb;
+            color: #12354b;
+            font: 16px/1.55 "Segoe UI", sans-serif
+        }
+
+        aside {
+            background: white;
+            border-right: 1px solid #dcebee;
+            padding: 35px 20px;
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 260px;
+            overflow: auto
+        }
+
+        a {
+            color: #00717b
+        }
+
+        aside a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: #416075;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 5px
+        }
+
+        svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        aside a:hover,
+        [aria-current] {
+            background: #d8f7f6;
+            color: #006870
+        }
+
+        aside b {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 21px;
+            line-height: 1.1;
+            margin: 0 8px 54px
+        }
+
+        b svg {
+            width: 46px;
+            height: 46px;
+            color: #009ba5
+        }
+
+        small {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: #00737a;
+            text-transform: uppercase
+        }
+
+        aside small {
+            margin: 32px 14px 12px;
+            color: #627d8c
+        }
+
+        main {
+            margin-left: 260px;
+            padding: 5vh 5vw
+        }
+
+        article {
+            max-width: 1080px;
+            margin: auto
+        }
+
+        h1 {
+            font-size: clamp(30px, 3vw, 46px);
+            letter-spacing: -1.4px;
+            font-weight: 700;
+            margin: 8px 0
+        }
+
+        p {
+            color: #506b7e;
+            margin: 0 0 24px
+        }
+
+        section {
+            background: white;
+            border: 1px solid #dce9ee;
+            border-radius: 22px;
+            padding: clamp(18px, 2.3vw, 34px);
+            box-shadow: 0 8px 25px #16435908;
+            margin-bottom: 20px
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 650;
+            margin: 0 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        h2 svg {
+            color: #008e97
+        }
+
+        #drop {
+            background: #effcfc;
+            border: 2px dashed #78cecf;
+            border-radius: 16px;
+            text-align: center;
+            padding: 42px 12px
+        }
+
+        #drop svg {
+            width: 84px;
+            height: 84px;
+            color: #008891;
+            display: block;
+            margin: 0 auto 16px
+        }
+
+        #drop strong {
+            display: block;
+            font-size: 21px
+        }
+
+        #drop p {
+            font-size: 14px;
+            margin: 6px 0 22px
+        }
+
+        .btn {
+            font: 600 15px "Segoe UI";
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 10px;
+            color: white;
+            background: #007982;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: #005e66;
+            color: white
+        }
+
+        .btn:disabled {
+            opacity: .55
+        }
+
+        .light {
+            background: #e2f4f5;
+            color: #00626b
+        }
+
+        footer {
+            display: flex;
+            gap: 12px;
+            font-size: 14px;
+            color: #526778;
+            padding: 6px
+        }
+
+        footer svg {
+            color: #ed4055;
+            flex: none
+        }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        canvas {
+            display: block;
+            width: min(100%, 410px);
+            margin: 0 auto 18px;
+            touch-action: none;
+            cursor: move;
+            border-radius: 10px
+        }
+
+        input {
+            accent-color: #007982;
+            max-width: 100%
+        }
+
+        #result {
+            font-size: 19px;
+            font-weight: 600;
+            color: #00707a;
+            margin-top: 14px
+        }
+
+        section p:last-child {
+            margin: 0
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            padding: 12px 0
+        }
+
+        pre {
+            white-space: pre-wrap;
+            background: #eff8fa;
+            padding: 16px
+        }
+
+        @media(max-width:850px) {
+            aside {
+                position: static;
+                width: auto;
+                padding: 14px
+            }
+
+            aside b {
+                margin: 0 0 12px;
+                font-size: 18px
+            }
+
+            aside br,
+            aside small {
+                display: none
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap
+            }
+
+            aside a {
+                font-size: 14px;
+                padding: 9px;
+                gap: 6px;
+                margin: 0
+            }
+
+            main {
+                margin: 0;
+                padding: 24px 4vw
+            }
+        }
+    </style>
+
+    <!-- Bootstrap JS Bundle -->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<!-- HTML Body -->
+<body>
+    <!-- Sidebar -->
+    <aside><b><svg viewBox="0 0 40 40">
+                <circle cx="16" cy="16" r="13" stroke-width="4" />
+                <path d="M26 26l10 10" stroke-width="6" />
+                <path d="M16 10v12M10 16h12" stroke="#fa4054" stroke-width="4" />
+            </svg>Melanoma <br>Detective</b>
+        <nav aria-label="Main"><small>Workspace</small><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M2 12h20" />
+                </svg>Photo analysis</a>
+            <small>Resources</small><a href="about.html" aria-current="page"><svg aria-hidden="true"
+                    viewBox="0 0 24 24">
+                    <path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0" />
+                </svg>About the Developer</a>
+            <a href="source.html"><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+                </svg>Source Code</a>
+            <a href="info.html"><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2" />
+                </svg>More Info</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <article><small>Project Resources</small>
+            <h1>About the Developer</h1>
+            <p>Meet the creator of Melanoma Detective.</p>
+            <section>
+                <h2>Bernadette Burks</h2>
+                <p>Bernadette built Melanoma Detective to explore how a convolutional neural network classifies skin
+                    lesion photos. The project combines Python, PyTorch and Torchvision with an interactive photo
+                    workspace.</p><a href="source.html">Explore the model code →</a>
+            </section>
+
+            <!-- Footer -->
+            <footer><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2" />
+                </svg>
+                <div><strong>For educational use only.</strong> This model cannot diagnose or rule out melanoma.</div>
+            </footer>
+
+            <!--Closing tags-->
+        </article>
+    </main>
+</body>
+
+</html>
