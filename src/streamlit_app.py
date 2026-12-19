@@ -6,7 +6,6 @@
 # Import necessary libraries
 from pathlib import Path
 import streamlit as st
-import streamlit.components.v1 as components
 from PIL import Image
 import torch
 from model_prediction import predict_image
@@ -16,13 +15,10 @@ from model_training import SimpleCNN
 
 # Establish the project root up 2 levels
 ROOT_DIR = Path(__file__).resolve().parent.parent
-
-# Point to templates/index.html file
 html_path = ROOT_DIR / "templates" / "index.html"
 
-# Read and render the HTML
-html_content = html_path.read_text(encoding="utf-8")
-components.html(html_content, height=600)
+# Pass the Path object to the iframe component
+st.iframe(html_path, height=600)
 
 # Load page title in Streamlit
 st.title("Melanoma Detective - Skin Lesion Classification")
