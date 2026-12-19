@@ -1,7 +1,7 @@
-# Project: Melanoma Detection using Deep Learning with PyTorch
-# File: model_training.py
+# Project: Melanoma Detective
+# File: src/model_training.py
 # Author: Bernadette Burks
-# Created on: May 22, 2026
+# Updated: 12-18-2026
 
 # Import os to set environment variable for handling duplicate library issues
 import os
@@ -11,7 +11,7 @@ os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 import torch
 import torch.nn as nn
 from torch.optim import Adam
-from src.data_preprocessing import preprocess_data
+from data_preprocessing import preprocess_data
 
 
 # Model building and training code (6 steps)

@@ -1,7 +1,7 @@
-# Project: Melanoma Detection using Deep Learning with PyTorch
-# File: data_preprocessing.py
+# Project: Melanoma Detective
+# File: src/data_preprocessing.py
 # Author: Bernadette Burks
-# Created on: May 22, 2026
+# Updated: 12-18-2026
 
 # Import torch modules for building the CNN model
 import torch

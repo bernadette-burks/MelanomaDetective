@@ -1,7 +1,7 @@
-# Project: Melanoma Detection using Deep Learning with PyTorch
-# File: model_prediction.py
+# Project: Melanoma Detective
+# File: src/model_prediction.py
 # Author: Bernadette Burks
-# Created on: May 22, 2026
+# Updated: 12-18-2026
 
 # Make predictions using the trained CNN model on new images of skin lesions
 
@@ -12,7 +12,7 @@ from PIL import Image
 import os
 
 # Import modules from model_training.py to load the trained model and define the CNN architecture
-from src.model_training import SimpleCNN as MelanomaCNN  # Import the CNN architecture from model_training.py
+from model_training import SimpleCNN as MelanomaCNN  # Import the CNN architecture from model_training.py
 
 # Import the CNN architecture from model_training.py
 model = MelanomaCNN()

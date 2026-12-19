@@ -3,10 +3,10 @@
 # Author: Bernadette Burks
 # Updated: 12-18-2026
 
-from src.data_preprocessing import preprocess_data
-from src.model_training import train_model
-from src.model_evaluation import evaluate_model
-from src.model_prediction import make_prediction
+from data_preprocessing import preprocess_data
+from model_training import train_model
+from model_evaluation import evaluate_model
+from model_prediction import make_prediction
 
 def main():
     # Step 1: Preprocess the data

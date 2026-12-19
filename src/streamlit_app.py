@@ -9,8 +9,8 @@ import streamlit as st
 import streamlit.components.v1 as components
 from PIL import Image
 import torch
-from src.model_prediction import predict_image
-from src.model_training import SimpleCNN
+from model_prediction import predict_image
+from model_training import SimpleCNN
 
 ### Front End Rendering
 
@@ -45,7 +45,7 @@ if uploaded_file is not None:
     # Load model weights from the saved state dictionary
     model.load_state_dict(
         torch.load(
-            Path(__file__).parent / "models" / "melanoma_cnn_model.pth",
+            ROOT_DIR / "models" / "melanoma_cnn_model.pth",
             map_location="cpu"
         )
     )

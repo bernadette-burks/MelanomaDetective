@@ -1,7 +1,7 @@
-# Project: Melanoma Detection using Deep Learning with PyTorch
-# File: model_evaluation.py
+# Project: Melanoma Detective
+# File: src/model_evaluation.py
 # Author: Bernadette Burks
-# Created on: May 22, 2026
+# Updated: 12-18-2026
 
 # Evaluate melanoma_cnn_model.pth on the test dataset
 
@@ -11,8 +11,8 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 
 # Import the data preprocessing function to load the test dataset
-from src.data_preprocessing import preprocess_data # Import the data preprocessing function to load the test dataset
-from src.model_training import SimpleCNN as MelanomaCNN  # Import the CNN architecture from model_training.py
+from data_preprocessing import preprocess_data # Import the data preprocessing function to load the test dataset
+from model_training import SimpleCNN as MelanomaCNN  # Import the CNN architecture from model_training.py
 
 # Load the trained model
 model_path = 'models/melanoma_cnn_model.pth'
