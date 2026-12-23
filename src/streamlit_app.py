@@ -38,7 +38,7 @@ if uploaded_file is not None:
     # Load model weights from the saved state dictionary
     model.load_state_dict(
         torch.load(
-            ROOT_DIR / "models" / "melanoma_cnn_model.pth",
+            model_path = Path(__file__).parent / "models" / "melanoma_cnn_model.pth",
             map_location="cpu"
         )
     )
