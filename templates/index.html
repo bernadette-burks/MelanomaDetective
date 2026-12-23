@@ -300,6 +300,8 @@
                 if (output) {
                     output.textContent = args.analysis_result;
                     pendingResult = null;
+                    const runButton = document.getElementById('run');
+                    if (runButton) runButton.disabled = false;
                 } else {
                     pendingResult = args.analysis_result;
                 }
@@ -314,7 +316,11 @@
             window.addEventListener('DOMContentLoaded', () => {
                 if (pendingResult !== null) {
                     const output = document.getElementById('result');
-                    if (output) output.textContent = pendingResult;
+                    if (output) {
+                        output.textContent = pendingResult;
+                        const runButton = document.getElementById('run');
+                        if (runButton) runButton.disabled = false;
+                    }
                 }
             });
 
