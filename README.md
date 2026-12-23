@@ -21,17 +21,17 @@ Python 3.12+
 
 ### Required Libraries
 
-numpy
-pandas
-scikit-learn
-matplotlib
-seaborn
-requests
-streamlit==1.68.0
-torch
-torchvision
-Pillow
-safetensors
+numpy  
+pandas  
+scikit-learn  
+matplotlib  
+seaborn  
+requests  
+streamlit==1.68.0  
+torch  
+torchvision  
+Pillow  
+safetensors  
 
 #
 
