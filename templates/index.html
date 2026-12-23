@@ -289,6 +289,58 @@
 
     <!-- Bootstrap JS Bundle -->
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Streamlit component protocol: connect the custom HTML workspace to Python. -->
+    <script>
+        (function () {
+            let pendingResult = null;
+
+            function applyRender(args) {
+                if (typeof args.analysis_result !== 'string') return;
+                const output = document.getElementById('result');
+                if (output) {
+                    output.textContent = args.analysis_result;
+                    pendingResult = null;
+                } else {
+                    pendingResult = args.analysis_result;
+                }
+            }
+
+            window.addEventListener('message', event => {
+                if (event.source !== window.parent || !event.data ||
+                    event.data.type !== 'streamlit:render') return;
+                applyRender(event.data.args || {});
+            });
+
+            window.addEventListener('DOMContentLoaded', () => {
+                if (pendingResult !== null) {
+                    const output = document.getElementById('result');
+                    if (output) output.textContent = pendingResult;
+                }
+            });
+
+            window.parent.postMessage({
+                isStreamlitMessage: true,
+                type: 'streamlit:componentReady',
+                apiVersion: 1
+            }, '*');
+
+            window.parent.postMessage({
+                isStreamlitMessage: true,
+                type: 'streamlit:setFrameHeight',
+                height: 1000
+            }, '*');
+
+            window.MelanomaDetective = {
+                submit(payload) {
+                    window.parent.postMessage({
+                        isStreamlitMessage: true,
+                        type: 'streamlit:setComponentValue',
+                        value: payload
+                    }, '*');
+                }
+            };
+        })();
+    </script>
 </head>
 
 <!-- HTML Body-->
@@ -381,16 +433,43 @@
                 c.onpointermove = e => { if (drag) { let k = c.width / c.clientWidth; x += (e.clientX - drag.clientX) * k; y += (e.clientY - drag.clientY) * k; drag = e; draw() } };
                 c.onkeydown = e => { if (e.key.startsWith('Arrow')) { e.preventDefault(); let d = c.width / 50; x += d * ((e.key == 'ArrowRight') - (e.key == 'ArrowLeft')); y += d * ((e.key == 'ArrowDown') - (e.key == 'ArrowUp')); draw() } };
                 $('save').onclick = () => { let a = document.createElement('a'); a.href = c.toDataURL(); a.download = 'crop.png'; a.click() };
+                let analysisRequest = 0;
                 $('run').onclick = async () => {
-                    if (location.protocol === 'file:') return out.textContent = 'Open Launch.cmd to run the model, then select your photo there.';
-                    let id = rev; out.textContent = 'Analyzing crop…'; $('run').disabled = true;
+                    if (!img) return;
+                    const id = rev;
+                    out.textContent = 'Analyzing crop…';
+                    $('run').disabled = true;
+
                     try {
-                        let body = await new Promise(resolve => c.toBlob(resolve)), r = await fetch('/predict', { method: 'POST', body }), v = await r.text();
-                        if (!r.ok || !['0', '1'].includes(v)) throw Error();
-                        if (id === rev) out.textContent = 'Model prediction · ' + (v === '0' ? 'Benign (0)' : 'Malignant (1)') + ' — Educational use only.'
+                        // The CNN ultimately receives 32 × 32 pixels, so a
+                        // 512 × 512 JPEG preserves ample crop detail in transit.
+                        const uploadCanvas = document.createElement('canvas');
+                        uploadCanvas.width = uploadCanvas.height = 512;
+                        uploadCanvas.getContext('2d').drawImage(c, 0, 0, 512, 512);
+
+                        const blob = await new Promise(resolve =>
+                            uploadCanvas.toBlob(resolve, 'image/jpeg', 0.9)
+                        );
+                        if (!blob) throw new Error('Could not encode crop.');
+
+                        const imageData = await new Promise((resolve, reject) => {
+                            const reader = new FileReader();
+                            reader.onload = () => resolve(reader.result);
+                            reader.onerror = reject;
+                            reader.readAsDataURL(blob);
+                        });
+
+                        if (id !== rev) return;
+                        window.MelanomaDetective.submit({
+                            request_id: String(++analysisRequest),
+                            image_data: imageData
+                        });
+                    } catch {
+                        if (id === rev) {
+                            out.textContent = 'Analysis unavailable. Please try again.';
+                            $('run').disabled = false;
+                        }
                     }
-                    catch { if (id === rev) out.textContent = 'Analysis unavailable. Restart Launch.cmd and try again.' }
-                    finally { $('run').disabled = false }
                 };
             </script>
 
