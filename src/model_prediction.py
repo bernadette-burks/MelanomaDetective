@@ -1,62 +1,79 @@
 # Project: Melanoma Detective
 # File: src/model_prediction.py
 # Author: Bernadette Burks
-# Updated: 12-18-2026
 
-# Make predictions using the trained CNN model on new images of skin lesions
+from pathlib import Path
 
-# Import necessary libraries for model prediction
 import torch
-from torchvision import transforms
 from PIL import Image
-import os
+from safetensors.torch import load_file
+from torchvision import transforms
 
-# Import modules from model_training.py to load the trained model and define the CNN architecture
-from model_training import SimpleCNN as MelanomaCNN  # Import the CNN architecture from model_training.py
+try:
+    from .model_training import SimpleCNN as MelanomaCNN
+except ImportError:  # Allows running this file directly from the src folder.
+    from model_training import SimpleCNN as MelanomaCNN
 
-# Import the CNN architecture from model_training.py
-model = MelanomaCNN()
-image = 'assets/skin_lesion.jpg'  # Replace with the actual path to the new image you want to predict
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')  # Use GPU if available, otherwise use CPU
 
-def predict_image(model, image, device):
-    
-    # Define the transformations (same as during training)
-    transform = transforms.Compose([
-        transforms.Resize((32, 32)),  # Resize to the same size used during training
-        transforms.ToTensor(),
-        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
-    ])
-    
-    # Apply transformations to the image
-    image = transform(image).unsqueeze(0)  # Add batch dimension
-    
-    # Move the model and image to the specified device
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "melanoma_cnn_model.safetensors"
+
+# Keep inference preprocessing identical to the preprocessing used for training.
+IMAGE_TRANSFORM = transforms.Compose([
+    transforms.Resize((32, 32)),
+    transforms.ToTensor(),
+    transforms.Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5)),
+])
+
+
+def load_model(model_path=DEFAULT_MODEL_PATH, device=None):
+    """Load the CNN architecture and its Safetensors state dictionary."""
+    device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model_path = Path(model_path)
+
+    if not model_path.is_absolute():
+        model_path = PROJECT_ROOT / model_path
+
+    if not model_path.is_file():
+        raise FileNotFoundError(f"Model weights not found: {model_path}")
+
+    model = MelanomaCNN()
+    state_dict = load_file(str(model_path), device="cpu")
+    model.load_state_dict(state_dict, strict=True)
     model.to(device)
-    image = image.to(device)
-    
-    # Set the model to evaluation mode and make predictions
     model.eval()
+    return model
+
+
+def predict_image(model, image, device=None):
+    """Return the predicted class index (0 or 1) for a PIL image or image path."""
+    device = device or next(model.parameters()).device
+
+    if isinstance(image, (str, Path)):
+        with Image.open(image) as opened_image:
+            image = opened_image.convert("RGB")
+    elif isinstance(image, Image.Image):
+        image = image.convert("RGB")
+    else:
+        raise TypeError("image must be a PIL Image or a filesystem path")
+
+    image_tensor = IMAGE_TRANSFORM(image).unsqueeze(0).to(device)
+    model.to(device)
+    model.eval()
+
     with torch.no_grad():
-        outputs = model(image)
-        _, predicted = torch.max(outputs, 1)
-    
-    return predicted.item()  # Return the predicted class index
+        outputs = model(image_tensor)
+        predicted = torch.argmax(outputs, dim=1)
+
+    return predicted.item()
+
 
 if __name__ == "__main__":
-    # Example usage
-    model_path = 'models/melanoma_cnn_model.pth'
-    image = 'assets/skin_lesion4.jpg'
-    
-    # Make a prediction
-    predicted_class = predict_image(model, image, device)
-    class_labels = {0: 'Benign', 1: 'Malignant'}  
-    print(f'Predicted class index for {image}: {predicted_class}')
-    print(f'Predicted class label for {image}: {class_labels[predicted_class]}')
-
-    # Save the prediction result to a file
-    with open(f'results/prediction_result_{os.path.basename(image)}.txt', 'w') as f:
-        f.write(f'Predicted class index for {image}: {predicted_class}\n')
-        f.write(f'Predicted class label for {image}: {class_labels[predicted_class]}\n')
-
-    
+    image_path = PROJECT_ROOT / "assets" / "skin_lesion4.jpg"
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = load_model(device=device)
+    predicted_class = predict_image(model, image_path, device)
+    class_labels = {0: "Benign", 1: "Malignant"}
+    print(f"Predicted class index: {predicted_class}")
+    print(f"Predicted class label: {class_labels[predicted_class]}")
+    print("Educational demonstration only; not a medical diagnosis.")
