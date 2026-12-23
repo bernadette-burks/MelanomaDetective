@@ -301,18 +301,18 @@
                 <path d="M26 26l10 10" stroke-width="6" />
                 <path d="M16 10v12M10 16h12" stroke="#fa4054" stroke-width="4" />
             </svg>Melanoma <br>Detective</b>
-        <nav aria-label="Main"><small>Workspace</small><a href="?page=home" target="_top"><svg aria-hidden="true" viewBox="0 0 24 24">
+        <nav aria-label="Main"><small>Workspace</small><a href="#home" data-page="home"><svg aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M2 12h20" />
                 </svg>Photo Analysis</a>
 
             <small>Resources</small>
-            <a href="?page=about" target="_top"><svg aria-hidden="true" viewBox="0 0 24 24">
+            <a href="#about" data-page="about"><svg aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0" />
                 </svg>About the Developer</a>
-            <a href="?page=source" target="_top"><svg aria-hidden="true" viewBox="0 0 24 24">
+            <a href="#source" data-page="source"><svg aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
                 </svg>Source Code</a>
-            <a href="?page=info" target="_top"><svg aria-hidden="true" viewBox="0 0 24 24">
+            <a href="#info" data-page="info"><svg aria-hidden="true" viewBox="0 0 24 24">
                     <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2" />
                 </svg>More Info</a>
         </nav>
@@ -320,6 +320,7 @@
 
     <!-- Main Content -->
     <main>
+        <div class="page-view" id="home-view">
         <article><small>Skin lesion classifier</small>
             <h1>Photo Analysis</h1>
             <p>Choose a skin lesion photo to preview, crop and analyze.</p>
@@ -404,7 +405,118 @@
             
             <!--Closing tags -->
         </article>
+        </div>
+        <div class="page-view" id="about-view" hidden>
+            <article>
+<small>Project Resources</small>
+            <h1>About the Developer</h1>
+            <p>Meet the creator of Melanoma Detective.</p>
+            <section>
+                <h2>Bernadette Burks</h2>
+                <p>Bernadette built Melanoma Detective to explore how a convolutional neural network classifies skin
+                    lesion photos. The project combines Python, PyTorch and Torchvision with an interactive photo
+                    workspace.</p>
+            </section>
+
+            <!-- Footer -->
+            <footer><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2" />
+                </svg>
+                <div><strong>For educational use only.</strong> This model cannot diagnose or rule out melanoma.</div>
+            </footer>
+
+            <!--Closing tags-->
+            </article>
+        </div>
+        <div class="page-view" id="source-view" hidden>
+            <article>
+<small>Project Resources</small>
+            <h1>Source Code</h1>
+            <p>Visit Melanoma Detective by Bernadette Burks on GitHub.</p>
+            <section>
+                <h2><a href="https://github.com/bernadette-burks/MelanomaDetective" target="_blank" rel="noopener noreferrer">Repository</a></h2>
+            </section>
+
+            <footer><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2" />
+                </svg>
+                <div><strong>For educational use only.</strong> This model cannot diagnose or rule out melanoma.</div>
+            </footer>
+            </article>
+        </div>
+        <div class="page-view" id="info-view" hidden>
+            <article>
+<small>Project resources</small>
+            <h1>More Info</h1>
+            <p>Learn how the photo workspace and model work together.</p>
+            <section>
+                <h2>How to analyze a photo</h2>
+                <p>Start Launch.cmd and choose a JPG or PNG. Position the photo in the square, adjust the zoom and
+                    select Analyze crop. Save crop downloads a PNG of the selected area.</p>
+                <h2>What the model sees</h2>
+                <p>The model resizes the crop to 32 × 32 pixels and returns one class, benign (0) or malignant (1).
+                    Changing the crop can change the result. The output does not establish a diagnosis.</p>
+                <h2>Where the photo goes</h2>
+                <p>The local launcher sends the crop to Python on this computer only. The server processes it in memory.
+                    Bootstrap styles and scripts load from jsDelivr.</p><a
+                    href="https://huggingface.co/datasets/ames27300/melanoma">View the dataset by Amna Ahmad ↗</a>
+            </section>
+            
+            <footer><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2" />
+                </svg>
+                <div><strong>For educational use only.</strong> This model cannot diagnose or rule out melanoma.</div>
+            </footer>
+
+        <!--Closing tags-->
+            </article>
+        </div>
     </main>
+
+    <!-- In-document navigation keeps all four views inside the same iframe. -->
+    <script>
+        const pageViews = {
+            home: document.getElementById('home-view'),
+            about: document.getElementById('about-view'),
+            source: document.getElementById('source-view'),
+            info: document.getElementById('info-view')
+        };
+
+        function showPage(page) {
+            if (!pageViews[page]) page = 'home';
+
+            Object.entries(pageViews).forEach(([name, view]) => {
+                view.hidden = name !== page;
+            });
+
+            document.querySelectorAll('aside nav a[data-page]').forEach(link => {
+                if (link.dataset.page === page) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+
+            if (location.hash !== '#' + page) {
+                history.replaceState(null, '', '#' + page);
+            }
+            window.scrollTo(0, 0);
+        }
+
+        document.querySelectorAll('aside nav a[data-page]').forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                showPage(link.dataset.page);
+            });
+        });
+
+        window.addEventListener('hashchange', () => {
+            showPage(location.hash.slice(1));
+        });
+
+        showPage(location.hash.slice(1) || 'home');
+    </script>
+
 </body>
 
 </html>
