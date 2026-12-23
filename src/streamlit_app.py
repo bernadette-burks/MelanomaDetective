@@ -1,56 +1,27 @@
 # Project: Melanoma Detective
 # File: src/streamlit_app.py
 # Author: Bernadette Burks
-# Updated: 12-18-2026
+# Updated: 12-22-2026
 
 # Import necessary libraries
 from pathlib import Path
 import streamlit as st
-from PIL import Image
-import torch
-from model_prediction import predict_image
-from model_training import SimpleCNN
 
-### Front End Rendering
+# Resolve the project templates directory.
+TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "templates"
 
-# Establish the project root up 2 levels
-html_path = Path(__file__).parent.parent / "templates" / "index.html"
+# Select the requested HTML page from the parent Streamlit URL.
+PAGES = {
+    "home": "index.html",
+    "about": "about.html",
+    "source": "source.html",
+    "info": "info.html",
+}
+
+page = st.query_params.get("page", "home")
+if page not in PAGES:
+    page = "home"
+
+# Render only the custom HTML interface; no duplicate Streamlit widgets.
+html_path = TEMPLATE_DIR / PAGES[page]
 st.iframe(html_path, height=800, width="stretch")
-
-# Load page title in Streamlit
-st.title("Melanoma Detective - Skin Lesion Classification")
-
-# Load image processing widget
-uploaded_file = st.file_uploader(
-    "Upload a skin lesion image",
-    type=["jpg", "jpeg", "png"]
-)
-
-### Upload Confirmation and Display
-if uploaded_file is not None:
-    image = Image.open(uploaded_file).convert("RGB")
-    st.image(image, caption="Uploaded Image")
-
-    ### Model Render
-
-    # Load model function
-    model = SimpleCNN()
-    # Load model weights from the saved state dictionary
-    model.load_state_dict(
-        torch.load(
-            model_path = Path(__file__).parent / "models" / "melanoma_cnn_model.pth",
-            map_location="cpu"
-        )
-    )
-
-    # Run prediction
-    prediction = predict_image(model, image, device="cpu")
-
-    # Display result as string where 0=benign and 1=malignant
-    if prediction == 0:
-        prediction = "Benign"
-    else:
-        prediction = "Malignant"
-    st.subheader(f"Prediction: {prediction}")
-else:
-    st.warning("Please upload a valid image file.")
