@@ -14,9 +14,7 @@ from model_training import SimpleCNN
 ### Front End Rendering
 
 # Establish the project root up 2 levels
-ROOT_DIR = Path(__file__).resolve().parent.parent
-html_path = Path(__file__).parent / "templates" / "index.html"
-
+html_path = Path(__file__).parent.parent / "templates" / "index.html"
 st.iframe(html_path, height=800, width="stretch")
 
 # Load page title in Streamlit
