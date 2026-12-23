@@ -15,10 +15,9 @@ from model_training import SimpleCNN
 
 # Establish the project root up 2 levels
 ROOT_DIR = Path(__file__).resolve().parent.parent
-html_path = ROOT_DIR / "templates" / "index.html"
+html_path = Path(__file__).parent / "templates" / "index.html"
 
-# Pass the Path object to the iframe component
-st.iframe(html_path, height=600)
+st.iframe(html_path, height=800, width="stretch")
 
 # Load page title in Streamlit
 st.title("Melanoma Detective - Skin Lesion Classification")
