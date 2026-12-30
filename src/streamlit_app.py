@@ -94,4 +94,4 @@ if (
 
 
 # Title and page configuration
-st.set_page_config(page_title="Melanoma Detective | Photo Analysis", page_icon=":mag:", layout="wide")
+st.set_page_config(page_title="Melanoma Detective | Skin Lesion Classifier", page_icon=":mag:", layout="wide")
