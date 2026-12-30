@@ -1,7 +1,7 @@
 # Project: Melanoma Detective
 # File: src/streamlit_app.py
 # Author: Bernadette Burks
-# Updated: 12-22-2026
+# Updated: 12-30-2026
 
 from base64 import b64decode
 from io import BytesIO
@@ -91,3 +91,7 @@ if (
         )
 
     st.rerun()
+
+
+# Title and page configuration
+st.set_page_config(page_title="Melanoma Detective | Photo Analysis", page_icon=":mag:", layout="wide")
